@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+
+node-ts/node_modules/
+node-ts/dist/
+node-ts/coverage/
+
+elixir/_build/
+elixir/deps/
+elixir/cover/
+elixir/log/
+elixir/bin/symphony
+
+.DS_Store
+*.log
+*.tmp

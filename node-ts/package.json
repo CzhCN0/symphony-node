@@ -1,0 +1,33 @@
+{
+  "name": "@symphony/node-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js + TypeScript migration of Symphony.",
+  "bin": {
+    "symphony-node-ts": "./dist/src/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
+    "coverage": "npm run build && node --test --test-concurrency=1 --experimental-test-coverage '--test-coverage-include=dist/src/**/*.js' --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=95 dist/test/*.test.js",
+    "check": "npm run typecheck && npm run coverage",
+    "smoke:linear": "npm run build && SYMPHONY_RUN_LIVE_SMOKE=1 node --test dist/test/live-smoke.test.js",
+    "smoke:linear:e2e": "npm run build && SYMPHONY_RUN_LINEAR_E2E=1 node --test dist/test/live-linear-e2e.test.js",
+    "smoke:codex": "npm run build && SYMPHONY_RUN_CODEX_SMOKE=1 node --test dist/test/live-codex-smoke.test.js",
+    "smoke:ssh": "npm run build && SYMPHONY_RUN_SSH_SMOKE=1 node --test dist/test/live-ssh-smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "liquidjs": "^10.21.1",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

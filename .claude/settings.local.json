@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x /Users/caozhihao/Desktop/workspace/symphony-node/bin/symphony)",
+      "Bash(npm install *)",
+      "Bash(npx vitest *)",
+      "Bash(codesign --force --sign - /Users/caozhihao/Desktop/workspace/symphony-node/node_modules/@rollup/rollup-darwin-arm64/rollup.darwin-arm64.node)",
+      "Bash(codesign -d -v /Users/caozhihao/Desktop/workspace/symphony-node/node_modules/@rollup/rollup-darwin-arm64/rollup.darwin-arm64.node)",
+      "Read(//opt/homebrew/bin/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(mise ls *)",
+      "Bash(export PATH=\"/Users/caozhihao/.nvm/versions/node/v24.13.0/bin:$PATH\")",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
